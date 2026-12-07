@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basic Movie Recommendation System — Item-Item CF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/cf.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">CF</div>
+        <div>
+          <h1>Basic Movie Recommendation System</h1>
+          <p>Item-Item Cosine Similarity Collaborative Filtering on 100,836 MovieLens Ratings · 3D Co-Rating Space</p>
+        </div>
+      </div>
+      <button id="themeBtn" type="button">Theme</button>
+    </header>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <div class="kpi-label">Real User Ratings</div>
+        <div class="kpi-val" id="kpiRatings">—</div>
+        <div class="kpi-sub">shubhammehta21/movie-lens-small</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Active MovieLens Users</div>
+        <div class="kpi-val" id="kpiUsers">—</div>
+        <div class="kpi-sub">Collaborative rating matrix</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Indexed Movies (10+ votes)</div>
+        <div class="kpi-val" id="kpiMovies">—</div>
+        <div class="kpi-sub">Item-Item cosine similarity</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Mean User Rating</div>
+        <div class="kpi-val" id="kpiMean">—</div>
+        <div class="kpi-sub">Out of 5.0 stars</div>
+      </article>
+    </section>
+
+    <main class="grid-main">
+      <aside class="panel">
+        <div class="panel-head"><h2 class="panel-title">Movie Catalog</h2></div>
+        <input id="searchInput" class="input" type="search" placeholder="Search title (e.g. Toy Story, Matrix)…">
+        <div class="movie-list" id="movieList"></div>
+      </aside>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Top-8 Co-Rated Recommendations</h2>
+            <div class="panel-sub">Based purely on how 610 users co-rated films</div>
+          </div>
+        </div>
+        <div class="seed-box" id="seedBox">Select a movie…</div>
+        <div class="rec-grid" id="recGrid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">3D Co-Rating Space</h2>
+            <div class="panel-sub">Amber = seed film · Cyan = most similarly rated films</div>
+          </div>
+        </div>
+        <div class="three-stage" id="cf3d">
+          <div class="three-hud">
+            <span id="hover3d">Drag to orbit · Scroll to zoom</span>
+            <span>Three.js WebGL</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/static/js/cf.js"></script>
+</body>
+</html>
